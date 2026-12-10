@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sol no Preço · Calculadora de Limpeza de Placas</title>
+<meta name="description" content="Calcule o preço da limpeza de placas solares e mande o orçamento pronto no WhatsApp. App gratuito do Sol no Preço.">
+<meta name="theme-color" content="#0b2238">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sol no Preço">
+<style>
+@font-face{font-family:Titulo;src:url(fonts/MontserratItalic.ttf);font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-ExtraBold.ttf);font-weight:800;font-display:swap}
+:root{--navy:#0b2238;--navy2:#143a66;--sol:#FFC21A;--ora:#FF6B1A;--verde:#25D366;--txt:#eef3f9;--sub:#a9b9cc;--card:#112f52}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:#0b2238}
+body{font-family:Fira,system-ui,sans-serif;background:linear-gradient(180deg,#0b2238 0%,#143a66 60%,#7a4a52 100%);color:var(--txt);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#14468f;border:3px solid #fff;border-radius:40px;padding:4px 14px 4px 6px;font-family:Titulo;font-style:italic;font-weight:900;font-size:18px}
+.pill img{width:34px;height:36px}
+#instalar{display:none;background:var(--ora);color:#fff;border:0;border-radius:30px;padding:9px 14px;font-family:Titulo;font-style:italic;font-weight:900;font-size:14px}
+.hero{display:flex;align-items:flex-end;gap:6px;margin:16px 0 8px}
+.hero h1{font-family:Titulo;font-style:italic;font-weight:900;font-size:30px;line-height:1.05;margin:0 0 8px;text-shadow:0 3px 0 #061528,0 6px 12px rgba(0,0,0,.35)}
+.hero h1 span{display:inline-block;background:var(--sol);color:var(--navy);padding:2px 10px;border-radius:10px;text-shadow:none;transform:rotate(-2deg);margin-top:4px}
+.hero img{width:120px;flex:none}
+.sub{color:var(--sub);margin:0 0 14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h2{font-family:Titulo;font-style:italic;font-weight:900;font-size:19px;margin:0 0 10px;color:var(--sol)}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
+label small{display:block;font-weight:400;color:var(--sub);font-size:13px;margin-top:2px}
+input[type=number],input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #2b5687;background:#0b2238;color:#fff}
+input:focus{outline:none;border-color:var(--sol)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.chk:last-child{border-bottom:0}
+.chk span{font-weight:700;flex:1}
+.chk .ctl{display:flex;align-items:center;gap:10px;flex:none}
+.chk input[type=checkbox]{width:24px;height:24px;accent-color:var(--sol)}
+.chk .pct{width:70px;padding:8px;font-size:16px}
+.res{background:var(--sol);color:var(--navy);border-radius:18px;padding:16px;margin:14px 0}
+.res h2{font-family:Titulo;font-style:italic;font-weight:900;margin:0 0 6px;font-size:18px}
+.big{font-family:Titulo;font-style:italic;font-weight:900;font-size:44px;line-height:1}
+.linha{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(11,34,56,.25);font-weight:700}
+.linha:last-child{border-bottom:0}
+.aviso{font-size:13px;margin-top:8px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font-family:Titulo;font-style:italic;font-weight:900;font-size:18px;cursor:pointer;margin-top:10px;text-decoration:none}
+.zap{background:var(--verde);color:#062b14}
+.guia{background:var(--ora);color:#fff}
+footer{color:var(--sub);font-size:12px;text-align:center;margin-top:18px}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="pill"><img src="img/seusol_normal_0.png" alt="">Sol no Preço</div>
+<button id="instalar">📲 Instalar app</button>
+</header>
+
+<div class="hero">
+<div><h1>Calculadora<br><span>LIMPEZA DE PLACAS</span></h1>
+<p class="sub">Descubra quanto cobrar e mande o orçamento pronto no WhatsApp.</p></div>
+<img src="img/seusol_normal_2.png" alt="Seu Sol">
+</div>
+
+<div class="card">
+<h2>1. Seus números</h2>
+<label>Quanto você quer ganhar por hora (R$)<small>Seu ganho, já pensando no tempo de deslocamento.</small></label>
+<input id="hora" type="number" inputmode="decimal" min="0" placeholder="ex.: 50">
+<label>Quantas placas você limpa por hora<small>Cronometre seus 3 primeiros serviços.</small></label>
+<input id="pph" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="ex.: 6">
+<label>Custo por visita (R$)<small>Combustível ou passagem + água + material.</small></label>
+<input id="custo" type="number" inputmode="decimal" min="0" placeholder="ex.: 40">
+<label>Preço médio dos concorrentes (R$)<small>Opcional: pesquise 3 na sua cidade.</small></label>
+<input id="conc" type="number" inputmode="decimal" min="0" placeholder="ex.: 300">
+</div>
+
+<div class="card">
+<h2>2. Este serviço</h2>
+<div class="row">
+<div><label>Nº de placas</label><input id="placas" type="number" inputmode="numeric" min="1" placeholder="ex.: 12"></div>
+<div><label>Distância extra (R$)</label><input id="dist" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+</div>
+<label style="margin-top:14px">Acréscimos <small>Porcentagens sugeridas: ajuste à sua realidade.</small></label>
+<div class="chk"><span>Telhado alto ou muito inclinado</span><span class="ctl"><input class="pct" id="p_alto" type="number" value="20">%<input type="checkbox" id="c_alto"></span></div>
+<div class="chk"><span>Telha frágil</span><span class="ctl"><input class="pct" id="p_fragil" type="number" value="15">%<input type="checkbox" id="c_fragil"></span></div>
+<div class="chk"><span>Sujeira pesada</span><span class="ctl"><input class="pct" id="p_suja" type="number" value="15">%<input type="checkbox" id="c_suja"></span></div>
+</div>
+
+<div class="res" id="res">
+<h2>Preço sugerido</h2>
+<div class="big" id="total">R$ —</div>
+<div style="margin-top:10px">
+<div class="linha"><span>Valor por placa</span><span id="r_placa">—</span></div>
+<div class="linha"><span>Visita mínima (até 10 placas)</span><span id="r_min">—</span></div>
+<div class="linha"><span>Plano 2 limpezas/ano (−10%)</span><span id="r_plano">—</span></div>
+</div>
+<div class="aviso" id="aviso">Referência de mercado em 2026: limpeza residencial costuma custar de R$ 200 a R$ 500 (GetNinjas).</div>
+</div>
+
+<div class="card">
+<h2>3. Orçamento no WhatsApp</h2>
+<div class="row">
+<div><label>Nome do cliente</label><input id="cli" type="text" placeholder="ex.: Dona Maria"></div>
+<div><label>Seu nome</label><input id="eu" type="text" placeholder="ex.: Júlio"></div>
+</div>
+<button class="btn zap" id="enviar">Enviar orçamento no WhatsApp</button>
+</div>
+
+<a class="btn guia" id="linkGuia" href="#">📘 Guia do Primeiro Serviço Solar</a>
+
+<footer>Feito pelo <b>Sol no Preço</b> · @solnopreco<br>Valores sugeridos são estimativas: confira os preços da sua cidade.</footer>
+</div>
+
+<script>
+const LINK_GUIA = ''; // link do checkout da Cakto
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isNaN(v) ? 0 : v; };
+const campos = ['hora','pph','custo','conc','placas','dist','p_alto','p_fragil','p_suja','cli','eu'];
+const marcas = ['c_alto','c_fragil','c_suja'];
+function salvar(){ try { const s = {}; campos.forEach(c => s[c] = $(c).value); marcas.forEach(c => s[c] = $(c).checked); localStorage.setItem('snp_calc', JSON.stringify(s)); } catch(e){} }
+function carregar(){ try { const s = JSON.parse(localStorage.getItem('snp_calc') || '{}'); campos.forEach(c => { if (s[c] !== undefined) $(c).value = s[c]; }); marcas.forEach(c => { if (s[c] !== undefined) $(c).checked = s[c]; }); } catch(e){} }
+let ultimo = null;
+function calcular(){
+  const hora = num('hora'), pph = num('pph'), custo = num('custo'), conc = num('conc'), placas = Math.max(0, Math.round(num('placas'))), dist = num('dist');
+  if (!hora || !pph) { $('total').textContent = 'R$ —'; ['r_placa','r_min','r_plano'].forEach(i => $(i).textContent = '—'); ultimo = null; salvar(); return; }
+  const porPlaca = hora / pph;
+  const minimo = custo + 10 * porPlaca;
+  let base = minimo + Math.max(0, placas - 10) * porPlaca;
+  let pct = 0;
+  [['c_alto','p_alto'],['c_fragil','p_fragil'],['c_suja','p_suja']].forEach(([c,p]) => { if ($(c).checked) pct += num(p); });
+  const total = Math.ceil((base * (1 + pct / 100) + dist) / 5) * 5;
+  $('total').textContent = brl(total);
+  $('r_placa').textContent = brl(porPlaca);
+  $('r_min').textContent = brl(Math.ceil(minimo / 5) * 5);
+  $('r_plano').textContent = brl(Math.ceil(total * 2 * 0.9 / 5) * 5);
+  let aviso = 'Referência de mercado em 2026: limpeza residencial costuma custar de R$ 200 a R$ 500 (GetNinjas).';
+  if (conc) aviso += total < conc * 0.8 ? ' Seu preço está bem abaixo dos concorrentes: dá para cobrar mais.' : total > conc * 1.3 ? ' Seu preço está bem acima dos concorrentes: mostre fotos de antes e depois para justificar.' : ' Seu preço está na faixa dos concorrentes.';
+  $('aviso').textContent = aviso;
+  ultimo = {total, placas};
+  salvar();
+}
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', calcular));
+$('enviar').addEventListener('click', () => {
+  if (!ultimo) { alertBox('Preencha quanto quer ganhar por hora e quantas placas limpa por hora.'); return; }
+  const cli = $('cli').value.trim() || 'tudo bem', eu = $('eu').value.trim();
+  const txt = `Olá, ${cli}! Segue o orçamento da limpeza das placas solares:\n\n` +
+    `• ${ultimo.placas || '—'} placas, com água, escova macia e detergente neutro (sem pisar nas placas)\n` +
+    `• Fotos de antes e depois + relatório de problemas encontrados\n` +
+    `• Não inclui serviço elétrico nem reparo de telhado\n\n` +
+    `Valor: ${brl(ultimo.total)}\nValidade: 7 dias\n\nQualquer dúvida é só chamar!${eu ? '\n' + eu : ''}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+});
+function alertBox(m){ const a = $('aviso'); a.textContent = m; $('res').scrollIntoView({behavior:'smooth'}); }
+if (LINK_GUIA) $('linkGuia').href = LINK_GUIA; else $('linkGuia').href = 'https://instagram.com/solnopreco';
+carregar(); calcular();
+// PWA
+let promptInstalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; $('instalar').style.display = 'inline-block'; });
+$('instalar').addEventListener('click', async () => { if (!promptInstalar) return; promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; $('instalar').style.display = 'none'; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

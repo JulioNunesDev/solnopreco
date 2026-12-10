@@ -1,0 +1,17 @@
+{
+  "name": "Sol no Preço · Calculadora de Limpeza de Placas",
+  "short_name": "Sol no Preço",
+  "description": "Calcule o preço da limpeza de placas solares e mande o orçamento pronto no WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2238",
+  "theme_color": "#0b2238",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
