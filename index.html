@@ -35,7 +35,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card h2{font-family:Titulo;font-style:italic;font-weight:900;font-size:19px;margin:0 0 10px;color:var(--sol)}
 label{display:block;font-weight:700;margin:12px 0 5px;font-size:15px}
 label small{display:block;font-weight:400;color:var(--sub);font-size:13px;margin-top:2px}
-input[type=number],input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #2b5687;background:#0b2238;color:#fff}
+input[type=number],input[type=text],input[type=tel]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #2b5687;background:#0b2238;color:#fff}
 input:focus{outline:none;border-color:var(--sol)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -111,6 +111,9 @@ footer a{color:var(--sub)}
 <div><label>Nome do cliente</label><input id="cli" type="text" placeholder="ex.: Dona Maria"></div>
 <div><label>Seu nome</label><input id="eu" type="text" placeholder="ex.: Júlio"></div>
 </div>
+<label>WhatsApp do cliente (opcional)</label>
+<input id="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="ex.: (11) 98765-4321">
+<p class="sub" style="margin:4px 0 0">Com o número, a conversa abre direto com o cliente. Sem ele, você escolhe o contato no WhatsApp.</p>
 <button class="btn zap" id="enviar">Enviar orçamento no WhatsApp</button>
 </div>
 
@@ -157,7 +160,10 @@ $('enviar').addEventListener('click', () => {
     `• Fotos de antes e depois + relatório de problemas encontrados\n` +
     `• Não inclui serviço elétrico nem reparo de telhado\n\n` +
     `Valor: ${brl(ultimo.total)}\nValidade: 7 dias\n\nQualquer dúvida é só chamar!${eu ? '\n' + eu : ''}`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  let tel = $('tel').value.replace(/\D/g, '').replace(/^0+/, '');
+  if (tel && (tel.length === 10 || tel.length === 11)) tel = '55' + tel;
+  if (tel && !/^55\d{10,11}$/.test(tel)) { alertBox('Confira o WhatsApp do cliente: DDD + número, ex.: (11) 98765-4321. Ou deixe em branco para escolher o contato.'); return; }
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(txt), '_blank');
 });
 function alertBox(m){ const a = $('aviso'); a.textContent = m; $('res').scrollIntoView({behavior:'smooth'}); }
 if (LINK_GUIA) $('linkGuia').href = LINK_GUIA; else $('linkGuia').href = 'https://instagram.com/solnopreco';
